@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#252d3d" />
+    <title>GameHub Portal</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ========== TOP BAR ========== -->
+    <header class="topbar">
+      <div class="topbar-logo">
+        🎮 <span>GameHub</span>
+      </div>
+      <span class="topbar-tagline">Portal & Konverter Waktu</span>
+      <div class="topbar-time" id="topbar-clock">--:--:--</div>
+    </header>
+
+    <!-- ========== MAIN LAYOUT ========== -->
+    <div class="layout">
+
+      <!-- ===== LEFT SIDEBAR – 2/5 ===== -->
+      <aside class="sidebar">
+
+        <!-- WIB Live Clock -->
+        <div class="wib-clock-widget">
+          <div class="wib-label">⏱ Waktu Indonesia Barat (WIB)</div>
+          <div class="wib-time" id="wib-clock">--:--:--</div>
+          <div class="wib-date" id="wib-date">Memuat...</div>
+        </div>
+
+        <!-- Converter -->
+        <div class="section-label">🔄 Konverter Zona Waktu → WIB</div>
+        <div class="converter-panel">
+          <div class="conv-row">
+            <label>Zona Waktu Sumber</label>
+            <select id="tz-select">
+              <option value="">— Pilih zona waktu —</option>
+            </select>
+          </div>
+          <div class="conv-row">
+            <label>Masukkan Jam (opsional, format HH:MM)</label>
+            <input
+              type="text"
+              id="tz-input"
+              placeholder="contoh: 14:30  (kosong = waktu sekarang)"
+              maxlength="5"
+            />
+          </div>
+
+          <div class="conv-result-wrap">
+            <div class="conv-block">
+              <span class="conv-block-label" id="conv-label-source">Sumber</span>
+              <span class="conv-block-time" id="conv-source">--:--:--</span>
+            </div>
+            <span class="conv-arrow">→</span>
+            <div class="conv-block">
+              <span class="conv-block-label">WIB (GMT+7)</span>
+              <span class="conv-block-time" id="conv-result">--:--:--</span>
+            </div>
+          </div>
+
+          <div class="conv-diff-note" id="conv-diff">Pilih zona waktu untuk melihat selisih.</div>
+        </div>
+
+        <!-- Quick Reference -->
+        <div class="section-label">📌 Referensi Cepat GMT → WIB</div>
+        <div class="quick-ref">
+          <div class="qr-row"><span class="qr-label">UTC / GMT+0</span><span class="qr-offset">+7 jam</span></div>
+          <div class="qr-row"><span class="qr-label">JST / KST (GMT+9)</span><span class="qr-offset">-2 jam</span></div>
+          <div class="qr-row"><span class="qr-label">SGT / CST (GMT+8)</span><span class="qr-offset">-1 jam</span></div>
+          <div class="qr-row"><span class="qr-label">WITA (GMT+8)</span><span class="qr-offset">-1 jam</span></div>
+          <div class="qr-row"><span class="qr-label">WIT (GMT+9)</span><span class="qr-offset">-2 jam</span></div>
+          <div class="qr-row"><span class="qr-label">EST USA (GMT-5)</span><span class="qr-offset">+12 jam</span></div>
+          <div class="qr-row"><span class="qr-label">PST USA (GMT-8)</span><span class="qr-offset">+15 jam</span></div>
+          <div class="qr-row"><span class="qr-label">CET Eropa (GMT+1)</span><span class="qr-offset">+6 jam</span></div>
+        </div>
+
+      </aside>
+
+      <!-- ===== RIGHT MAIN PANEL – 3/5 ===== -->
+      <main class="main-panel">
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+          <div class="search-wrap">
+            <span class="icon">🔍</span>
+            <input type="text" id="search-input" placeholder="Cari game..." />
+          </div>
+          <div id="category-filters"></div>
+        </div>
+
+        <!-- Games Grid -->
+        <div class="games-grid" id="games-grid">
+          <!-- diisi oleh app.js -->
+        </div>
+
+      </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="games.js"></script>
+    <script src="app.js"></script>
+    <script>
+      // Topbar clock sync
+      setInterval(() => {
+        const now = new Date();
+        const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+        const wib = new Date(utcMs + 7 * 60 * 60000);
+        document.getElementById("topbar-clock").textContent =
+          wib.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }) + " WIB";
+      }, 1000);
+    </script>
+  </body>
+</html>
